@@ -1,0 +1,55 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { VIBES } from "@/lib/data";
+
+interface Props {
+  selected: string | null;
+  onSelect: (id: string) => void;
+}
+
+export default function VibeSelector({ selected, onSelect }: Props) {
+  return (
+    <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:py-20">
+      <motion.h2
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.6 }}
+        className="text-center font-display text-3xl font-semibold text-burgundy sm:text-4xl"
+      >
+        What&apos;s the vibe? 💗
+      </motion.h2>
+
+      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        {VIBES.map((vibe, i) => {
+          const isSelected = selected === vibe.id;
+          return (
+            <motion.button
+              key={vibe.id}
+              type="button"
+              onClick={() => onSelect(vibe.id)}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              whileHover={{ y: -4, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              aria-pressed={isSelected}
+              className={`glass-card flex flex-col items-center gap-2 rounded-2xl px-4 py-6 transition-shadow ${
+                isSelected
+                  ? "border-2 border-pink-primary bg-blush/60 shadow-[0_0_0_4px_rgba(229,126,151,0.18)]"
+                  : "border-2 border-transparent"
+              }`}
+            >
+              <span className="text-3xl">{vibe.icon}</span>
+              <span className="font-display text-lg font-medium text-burgundy">
+                {vibe.title}
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
